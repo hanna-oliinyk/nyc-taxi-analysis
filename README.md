@@ -1,2 +1,80 @@
-# nyc-taxi-analysis
-NYC Taxi trips data cleaning in DuckDB (SQL) and visualization in Power BI.
+# NYC Green Taxi Executive Dashboard (2017–2020)
+
+An end-to-end analytics project on NYC Green Taxi trips: revenue dynamics, payment mix, tipping behavior, and demand patterns across **2017–2020**. Data was cleaned with **SQL (DuckDB)** and transformed, modeled, and visualized in **Power Query** and **Power BI**.
+
+![NYC Green Taxi Executive Dashboard](images/dashboard_preview.png)
+
+**Source:** [Maven Analytics Taxi Challenge](https://mavenanalytics.io/challenges/maven-taxi-challenge) (NYC TLC Green Taxi trip records)  
+**Tools:** DuckDB (SQL) via DBeaver · Power Query · Power BI Desktop (data modeling, DAX, interactive map switching)
+
+---
+
+## Business Questions
+1. How did revenue and trip activity evolve from 2017 to 2020?
+2. What share of revenue comes from credit card vs. cash payments?
+3. How does tip percentage change with trip distance?
+4. Which days, hours, and NYC zones generate the highest demand?
+
+---
+
+## Key Insights
+- **Long-term decline and 2020 collapse:** Quarterly revenue fell steadily from ~$44M (Q1 2017) to ~$15M (Q4 2019), then collapsed in Q2 2020, largely due to COVID-19.
+- **Card payments dominate:** Credit card trips generate $247.65M (~64% of $387.11M total revenue) vs. $139.46M (~36%) for cash. *Note: TLC data does not record cash tips, so card revenue includes tips while cash revenue does not.*
+- **Shorter trips, higher tips:** On credit card trips, the tip share is ~24% on the shortest rides and tapers to ~3% on the longest.
+- **Demand by day and hour:** On weekdays, demand peaks in the evening rush (17:00–19:00), with the highest volume on Fridays at 18:00 (~298K trips). Weekends differ: Saturday peaks at 18:00–19:00 (~259K and ~255K) and again at midnight (~194K), while Sunday peaks at midnight (~205K) and 18:00 (~204K). The quietest hours are 03:00–05:00 on weekdays and 05:00–07:00 on weekends.
+- **Geographic concentration:** Pickups are concentrated in Harlem and Queens. The top pickup zones are East Harlem North (~1.83M trips), East Harlem South (~1.58M), Central Harlem (~1.53M), Astoria (~1.27M), and Elmhurst (~1.17M), together accounting for about 28% of all trips.
+
+---
+
+## KPIs (01.01.2017 – 31.12.2020)
+
+| KPI | Value |
+|---|---|
+| Total Revenue | $387.11M |
+| Avg Weekly Trips | 125.44K |
+| Avg Distance | 2.88 mi |
+| Avg Fare | $14.84 |
+| Revenue per Mile | $5.16 |
+
+*Total Revenue is the sum of `total_amount` (fare, extras, taxes, tolls, surcharges, and tips), so Avg Fare and Revenue per Mile are based on the full amount paid per trip.*
+
+---
+
+## Data Preparation (SQL, `sql/01_data_cleaning.sql`)
+Raw trip records were cleaned in DuckDB (`CREATE TABLE cleaned_taxi_trips AS ...`) before loading into Power BI.
+
+**Filtering rules**
+- **Date scope:** pickup timestamp from `2017-01-01` up to (not including) `2021-01-01`.
+- **Rate and payment type:** standard metered fares (`RatecodeID = 1`) paid by credit card or cash (`payment_type IN (1, 2)`).
+- **Valid zones:** removed `NULL` locations and unknown/outside-NYC zones (`264`, `265`).
+- **Duration and transmission:** `store_and_fwd_flag = 'N'` and trip duration between 1 minute and 24 hours.
+- **Positive values:** positive cleaned distance and fare.
+
+**Cleaning assumptions (for transparency)**
+1. **Swapped timestamps:** used `LEAST` / `GREATEST` of pickup and dropoff times to fix inverted records.
+2. **Negative amounts:** applied `ABS()` to monetary fields, assuming sign errors rather than refunds.
+3. **Passenger count:** replaced `0` / `NULL` with `1`.
+4. **Imputation:** when distance was missing but fare was positive, distance was estimated as `(fare - 2.5) / 2.5`; when fare was missing but distance was positive, fare was estimated as `2.5 + distance * 2.5`. This assumes an approximate tariff ($2.50 base + $2.50 per mile), not real meter readings.
+
+**Known limitation:** the Weekly Demand Heatmap hides a small number of records with a blank day/hour value, so its totals are slightly below the overall trip count.
+
+---
+
+## Power BI Data Modeling & DAX
+After initial SQL cleaning in DuckDB (`sql/01_data_cleaning.sql`), additional transformations, data modeling, and report logic were built in **Power Query** and **Power BI Desktop**:
+
+- **Data Model:** Star-style schema connecting `NYC_taxi_trips` (cleaned facts) with `454_calendar` (custom date table), `taxi_zones` (zone lookup), `Map_Location` (field parameter table switching the map between Pickup and Dropoff zones), and `_Measures`.
+- **Interactive Features:** Dynamic `Pickup / Dropoff` map toggle, custom borough tooltip (`Dynamic_Borough_Tooltip`), date range and time-period filtering, and conditional formatting on the weekly demand heatmap.
+
+**Key DAX measures**
+
+```dax
+Total Revenue = SUM('NYC_taxi_trips'[total_amount_clean])
+
+Avg Fare = DIVIDE([Total Revenue], [Total Trips], 0)
+
+Revenue per Mile =
+DIVIDE([Total Revenue], SUM('NYC_taxi_trips'[trip_distance_clean]), 0)
+
+Avg Weekly Trips =
+DIVIDE([Total Trips], DISTINCTCOUNT('454_calendar'[Date]) / 7, 0)
