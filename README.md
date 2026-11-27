@@ -77,6 +77,6 @@ Revenue per Mile =
 DIVIDE([Total Revenue], SUM('NYC_taxi_trips'[trip_distance_clean]), 0)
 
 Avg Weekly Trips =
-DIVIDE([Total Trips], DISTINCTCOUNT('454_calendar'[Date]) / 7, 0)```
+DIVIDE([Total Trips], DISTINCTCOUNT('454_calendar'[Date]) / 7, 0) ```
 
 Other measures in _Measures: Total Trips, Avg Distance, Avg Tip, Avg_Tip_Percentage.
