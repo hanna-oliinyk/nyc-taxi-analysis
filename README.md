@@ -92,3 +92,7 @@ Avg Weekly Trips =
 DIVIDE([Total Trips], DISTINCTCOUNT('454_calendar'[Date]) / 7, 0)
 ```
 Other measures in _Measures: Total Trips, Avg Distance, Avg Tip, Avg_Tip_Percentage.
+
+---
+
+**Files:** `sql/01_data_cleaning.sql`, `images/NYC_taxi_trips_dashboard_preview.png` *(the `.pbix` report file is omitted due to GitHub file size limits)*.
