@@ -2,7 +2,7 @@
 
 An end-to-end analytics project on NYC Green Taxi trips: revenue dynamics, payment mix, tipping behavior, and demand patterns across **2017–2020**. Data was cleaned with **SQL (DuckDB)** and transformed, modeled, and visualized in **Power Query** and **Power BI**.
 
-images/NYC_taxi_trips_dashboard_preview.png
+![NYC Green Taxi Executive Dashboard](images/NYC_taxi_trips_dashboard_preview.png)
 
 **Source:** [Maven Analytics Taxi Challenge](https://mavenanalytics.io/challenges/maven-taxi-challenge) (NYC TLC Green Taxi trip records)   
 **Data dictionary:** [NYC TLC Trip Record User Guide](https://www.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf)   
