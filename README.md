@@ -56,7 +56,9 @@ Raw trip records were cleaned in DuckDB (`CREATE TABLE cleaned_taxi_trips AS ...
 3. **Passenger count:** replaced `0` / `NULL` with `1`.
 4. **Imputation:** when distance was missing but fare was positive, distance was estimated as `(fare - 2.5) / 2.5`; when fare was missing but distance was positive, fare was estimated as `2.5 + distance * 2.5`. This assumes an approximate tariff ($2.50 base + $2.50 per mile), not real meter readings.
 
-**Known limitation:** the Weekly Demand Heatmap hides a small number of records with a blank day/hour value, so its totals are slightly below the overall trip count.
+**Known limitations & visual-level filtering**
+- **Blank values excluded on specific visuals:** The Weekly Demand Heatmap hides records with a blank day/hour value, and the Quarterly Revenue chart excludes records with blank date fields, so their visual totals are slightly below the overall dataset totals.
+- **Outlier & scope handling (Tip Percentage chart only):** Cash trips are excluded from this chart because cash tips are not recorded in TLC data, and visual-level filters exclude trips of 25 miles or longer (`Distance_Rounded < 25`). These exclusions apply only to this visual; KPI cards and all other charts use the full cleaned dataset.
 
 ---
 
