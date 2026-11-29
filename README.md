@@ -4,7 +4,9 @@ An end-to-end analytics project on NYC Green Taxi trips: revenue dynamics, payme
 
 ![NYC Green Taxi Executive Dashboard](images/dashboard_preview.png)
 
-**Source:** [Maven Analytics Taxi Challenge](https://mavenanalytics.io/challenges/maven-taxi-challenge) (NYC TLC Green Taxi trip records)  **Data dictionary:** [NYC TLC Trip Record User Guide](https://www.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf)
+**Source:** [Maven Analytics Taxi Challenge](https://mavenanalytics.io/challenges/maven-taxi-challenge) (NYC TLC Green Taxi trip records)  
+
+**Data dictionary:** [NYC TLC Trip Record User Guide](https://www.nyc.gov/assets/tlc/downloads/pdf/trip_record_user_guide.pdf)
 **Tools:** DuckDB (SQL) via DBeaver · Power Query · Power BI Desktop (data modeling, DAX, interactive map switching)
 
 ---
