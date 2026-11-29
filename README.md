@@ -61,9 +61,10 @@ Raw trip records were cleaned in DuckDB (`CREATE TABLE cleaned_taxi_trips AS ...
 ---
 
 ## Power BI Data Modeling & DAX
-After initial SQL cleaning in DuckDB (`sql/01_data_cleaning.sql`), additional transformations, data modeling, and report logic were built in **Power Query** and **Power BI Desktop**:
+After initial SQL cleaning in DuckDB (`sql/01_data_cleaning.sql`), data preparation and modeling were completed in **Power Query** and **Power BI Desktop**:
 
-- **Data Model:** Star-style schema connecting `NYC_taxi_trips` (cleaned facts) with `454_calendar` (custom date table), `taxi_zones` (zone lookup), `Map_Location` (field parameter table switching the map between Pickup and Dropoff zones), and `_Measures`.
+- **Power Query Transformations:** Imported cleaned Parquet data, removed unnecessary columns, adjusted data types, extracted pickup hour (`Inserted Hour`), filtered invalid rows in `taxi_zones`, and merged zone lookup fields (`Borough` and `Zone` for pickup/dropoff locations).
+- **Data Model:** Star schema connecting the fact table `NYC_taxi_trips` (`1:*`) with dimension tables `454_calendar` and `taxi_zones`, alongside `Map_Location` (field parameter switching the map between Pickup and Dropoff zones) and `_Measures`.
 - **Interactive Features:** Dynamic `Pickup / Dropoff` map toggle, custom borough tooltip (`Dynamic_Borough_Tooltip`), date range and time-period filtering, and conditional formatting on the weekly demand heatmap.
 
 **Key DAX measures**
