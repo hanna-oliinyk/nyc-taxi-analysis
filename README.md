@@ -21,7 +21,7 @@ An end-to-end analytics project on NYC Green Taxi trips: revenue dynamics, payme
 ## Key Insights
 - **Long-term decline and 2020 collapse:** Quarterly revenue declined steadily from ~$44M (Q1 2017) to ~$15M (Q4 2019), then collapsed in Q2 2020, followed by a sharp drop in 2020 — likely largely due to COVID-19.
 - **Card payments dominate:** Credit card trips generate $247.65M (~64% of $387.11M total revenue) vs. $139.46M (~36%) for cash. *Note: TLC data does not record cash tips, so card revenue includes tips while cash revenue does not.*
-- **Shorter trips, higher tips:** On credit card trips, the tip share is ~24% on the shortest rides and tapers to ~3% on the longest.
+- **Shorter trips, higher tips:** On credit card trips, the tip share is ~24% on the shortest rides and on the longest trips shown (under 25 miles).
 - **Demand by day and hour:** On weekdays, demand peaks in the evening rush (17:00–19:00), with the highest volume on Fridays at 18:00 (~298K trips). Weekends differ: Saturday peaks at 18:00–19:00 (~259K and ~255K) and again at midnight (~194K), while Sunday peaks at midnight (~205K) and 18:00 (~204K). The quietest hours are 03:00–05:00 on weekdays and 05:00–07:00 on weekends.
 - **Geographic concentration:** Pickups are concentrated in Harlem and Queens. The top pickup zones are East Harlem North (~1.83M trips), East Harlem South (~1.58M), Central Harlem (~1.53M), Astoria (~1.27M), and Elmhurst (~1.17M), together accounting for about 28% of all trips.
 
