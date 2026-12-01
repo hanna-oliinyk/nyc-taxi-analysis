@@ -28,7 +28,7 @@ An end-to-end analytics project on NYC Green Taxi trips: revenue dynamics, payme
 ---
 
 ## Business Recommendations
-- **Align driver supply with demand peaks:** Weekday evenings (17:00–19:00, peaking Fridays at 18:00) and weekend nights (Saturday and Sunday around midnight) are the busiest periods, while 03:00–05:00 on weekdays is the quietest. Scheduling more drivers for peak hours and reducing idle shifts during early-morning lulls would improve fleet utilization.
+- **Align driver supply with demand peaks:** Weekday evenings (17:00–19:00, peaking Fridays at 18:00) and weekend evenings and midnight peaks (especially Saturday evenings and around midnight on both Saturday and Sunday) are the busiest periods, while 03:00–05:00 on weekdays is the quietest. Scheduling more drivers for peak hours and reducing idle shifts during early-morning lulls would improve fleet utilization.
 - **Focus on core outer-borough hubs:** NYC Green (Boro) Taxis may pick up street-hail passengers only outside Manhattan (airports excluded) and in Manhattan north of East 96th Street and West 110th Street. As a result, demand is heavily concentrated in northern Manhattan and Queens. Five zones in Harlem and Queens generate ~28% of pickups, so prioritizing vehicle positioning and driver outreach there targets the largest share of local demand.
 - **Encourage card payments:** Cash is ~36% of revenue and cash tips are not recorded in the data, so shifting riders to card payment would make driver earnings more transparent and could increase tipped revenue.
 - **Next steps:** Investigate the pre-COVID revenue decline (e.g., by benchmarking against app-based ride-hailing data) and analyze absolute tip amounts by distance alongside tip percentages.
@@ -66,8 +66,8 @@ Raw trip records were cleaned in DuckDB (`CREATE TABLE cleaned_taxi_trips AS ...
 4. **Imputation:** when distance was missing but fare was positive, distance was estimated as `(fare - 2.5) / 2.5`; when fare was missing but distance was positive, fare was estimated as `2.5 + distance * 2.5`. This assumes an approximate tariff ($2.50 base + $2.50 per mile), not real meter readings.
 
 **Known limitations & visual-level filtering**
-- **Blank values excluded on specific visuals:** The Weekly Demand Heatmap hides records with a blank day/hour value, and the Quarterly Revenue chart excludes records with blank date fields, so their visual totals are slightly below the overall dataset totals.
-- **Outlier & scope handling (Tip Percentage chart only):** Cash trips are excluded from this chart because cash tips are not recorded in TLC data, and visual-level filters exclude trips of 25 miles or longer (`Distance_Rounded < 25`). These exclusions apply only to this visual; KPI cards and all other charts use the full cleaned dataset.
+- **Blank values excluded on specific visuals:** The Weekly Demand Heatmap hides records with a blank day/hour value, and the Quarterly Revenue chart excludes records with blank date fields, so their visual totals are noticeably below the overall dataset totals.
+- **Outlier & scope handling (Tip Percentage chart only):** Cash trips are excluded from this chart because cash tips are not recorded in TLC data, and visual-level filters exclude trips of 25 miles or longer (`Distance_Rounded < 25`). These exclusions apply only to this visual; KPI cards and all other charts use the full cleaned dataset apart from the blank-value exclusions noted above.
 
 ---
 
