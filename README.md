@@ -19,10 +19,10 @@ An end-to-end analytics project on NYC Green Taxi trips: revenue dynamics, payme
 ---
 
 ## Key Insights
-- **Long-term decline and 2020 collapse:** Quarterly revenue declined steadily from ~$44M (Q1 2017) to ~$15M (Q4 2019), then collapsed in Q2 2020, followed by a sharp drop in 2020 — likely largely due to COVID-19.
+- **Long-term decline and 2020 collapse:** Quarterly revenue fell steadily from ~$44M (fiscal Q1 2017) to ~$15M (fiscal Q4 2019), then collapsed in 2020, likely largely due to COVID-19.
 - **Card payments dominate:** Credit card trips generate $247.65M (~64% of $387.11M total revenue) vs. $139.46M (~36%) for cash. *Note: TLC data does not record cash tips, so card revenue includes tips while cash revenue does not.*
 - **Shorter trips, higher tips:** On credit card trips, the tip share is ~24% on the shortest rides and tapers to ~3% on the longest trips shown (under 25 miles).
-- **Demand by day and hour:** On weekdays, demand peaks in the evening rush (17:00–19:00), with the highest volume on Fridays at 18:00 (~298K trips). Weekends differ: Saturday peaks at 18:00–19:00 (~259K and ~255K) with another strong wave around midnight (~194K), while Sunday peaks at midnight (~205K) and 18:00 (~204K). The quietest hours are 03:00–05:00 on weekdays and 05:00–07:00 on weekends.
+- **Demand by day and hour:** On weekdays, demand peaks in the evening rush (17:00–19:00), with the highest volume on Fridays at 18:00 (~298K trips). Weekends differ: Saturday peaks at 18:00–19:00 (~259K and ~255K) and stays above ~225K until 23:00, while Sunday's highest volumes are at midnight (~205K, the tail of Saturday night) and 18:00 (~204K). The quietest hours are 03:00–05:00 on weekdays and 05:00–07:00 on weekends.
 - **Geographic concentration:** Pickups are concentrated in Harlem and Queens. The top pickup zones are East Harlem North (~1.83M trips), East Harlem South (~1.58M), Central Harlem (~1.53M), Astoria (~1.27M), and Elmhurst (~1.17M), together accounting for about 28% of all trips.
 
 ---
@@ -66,7 +66,7 @@ Raw trip records were cleaned in DuckDB (`CREATE TABLE cleaned_taxi_trips AS ...
 4. **Imputation:** when distance was missing but fare was positive, distance was estimated as `(fare - 2.5) / 2.5`; when fare was missing but distance was positive, fare was estimated as `2.5 + distance * 2.5`. This assumes an approximate tariff ($2.50 base + $2.50 per mile), not real meter readings.
 
 **Known limitations & visual-level filtering**
-- **Calendar scope & blank values on date-based visuals:** The dimension table `454_calendar` follows a 4-5-4 fiscal calendar starting on February 5, 2017, so trips between January 1 and February 4, 2017 fall into a blank date group. Visuals grouped by calendar fields (the Weekly Demand Heatmap and Quarterly Revenue Trend) hide blank values, making their visual totals lower than the overall dataset totals.
+- **Calendar scope & blank values on date-based visuals:** The dimension table `454_calendar` follows a 4-5-4 fiscal calendar whose date range does not cover the earliest records in the dataset, so unmatched trips fall into a blank date group. Visuals grouped by calendar fields (the Weekly Demand Heatmap and Quarterly Revenue Trend) hide blank values, making their visual totals lower than the overall dataset totals. Quarters on the revenue chart represent fiscal quarters.
 - **Outlier & scope handling (Tip Percentage chart only):** Cash trips are excluded from this chart because cash tips are not recorded in TLC data, and visual-level filters exclude trips of 25 miles or longer (`Distance_Rounded < 25`). These exclusions apply only to this visual; KPI cards and all other charts use the full cleaned dataset (apart from the calendar blank-value exclusions noted above).
 
 ---
